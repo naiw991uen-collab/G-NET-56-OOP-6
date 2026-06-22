@@ -1,4 +1,5 @@
 ﻿using Assignment06.Speaking;
+using System.Runtime.Intrinsics.X86;
 
 namespace Assignment06
 {
@@ -45,6 +46,24 @@ namespace Assignment06
             //arabic.Greet();
 
             #endregion
+
+            #region Part01 Question3
+
+            // The Difference:-
+            // Shallow Copy: Copies the object, but shares the same reference-type field with the original object.
+            // Deep Copy: Creates a completely independent copy of the object and all of its internal reference-type fields.
+
+            // When to use each:-
+            // Shallow Copy → object is immutable, no nested reference state, performance is critical.
+            // Deep Copy → objects must be isolated, modifications should not affect original.
+
+            // The Risk Of Shallow Copy:-
+            // The Risk is data corruption, because both the original and the copied object to the same memory
+            // address for reference-type fields. If you modify a reference field in the copy,
+            // it will automatically change the original object too.
+
+            #endregion
+
         }
     }
 }
