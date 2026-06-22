@@ -1,4 +1,6 @@
-﻿namespace Assignment06
+﻿using Assignment06.Speaking;
+
+namespace Assignment06
 {
     internal class Program
     {
@@ -19,7 +21,30 @@
 
             #endregion
 
+            #region Part01 Question2
 
+            // Answer (a)
+            // The Problem is a naming collision.
+            // Both IEnglishSpeaker and IArabicSpeaker demand a method named Greet().
+            // How the class handles it: The class currently uses Implicit Interface Implementation.
+
+            // Answer (b)
+            // The Technique is called Explicit Interface Implementation.
+            // I handle it by Rerwite the code.
+
+            // Answer (c)
+            // can you call Greet() directly on a Translator object?
+            // No, it cannot call translator.Greet() directly on the object. It will result in a compile-time error.
+
+            // How do you call each version?
+
+            //IEnglishSpeaker english = new Translator();
+            //english.Greet();
+
+            //IArabicSpeaker arabic = new Translator();
+            //arabic.Greet();
+
+            #endregion
         }
     }
 }
