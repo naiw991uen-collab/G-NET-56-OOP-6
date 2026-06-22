@@ -64,6 +64,21 @@ namespace Assignment06
 
             #endregion
 
+            #region Part01 Question4
+
+            // The Output:-
+            // Dev - Testing
+            // QA - Testing
+
+            // The Explenation
+            // MemberwiseClone() creates a Shallow Copy.
+            // For Title (String): It is copied independently, so modifying e2.Title does not affect e1.Title.
+            // For Dept (Reference Type): Both e1 and e2 share the same memory address for the Department object. Therefore, changing e2.Dept.Name automatically changes e1.Dept.Name too.
+
+
+
+            #endregion
+
         }
     }
 }
