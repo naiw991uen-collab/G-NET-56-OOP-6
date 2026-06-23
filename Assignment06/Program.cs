@@ -1,4 +1,5 @@
-﻿using Assignment06.Speaking;
+﻿using Assignment06.cinema;
+using Assignment06.Speaking;
 using System.Runtime.Intrinsics.X86;
 
 namespace Assignment06
@@ -77,6 +78,49 @@ namespace Assignment06
 
 
 
+            #endregion
+
+            #region Part02
+
+            Cinema cinema = new Cinema("Cinema");
+
+            cinema.OpenCinema();
+
+            StandardTicket t1 = new StandardTicket("Inception", 80m, "A5");
+            VIPTicket t2 = new VIPTicket("Avengers", 200m, true);
+            IMAXTicket t3 = new IMAXTicket("Dune", 100m, true);
+
+            t1.Book();
+            t2.Book();
+            t3.Book();
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+            Console.WriteLine();
+
+            Console.WriteLine("========== Clone Test ==========");
+            VIPTicket vIP = (VIPTicket)t2.Clone();
+            vIP.MovieName = "Interstellar ";
+
+            Console.Write("Original : ");
+            t2.Print();
+
+            Console.Write("Clone    : ");
+            vIP.Print();
+            Console.WriteLine();
+
+            Console.WriteLine("========== After Cancellation ==========");
+            t1.Cancel();
+            t1.Print();
+            Console.WriteLine();
+
+            BookingHelper.PrintAll(new IPrintable[] { t1, t2, t3 });
+            Console.WriteLine();
+
+            cinema.CloseCinema();
             #endregion
 
         }
